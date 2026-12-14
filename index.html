@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Treating Your Students Well — Teacher Quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@0.462.0/dist/umd/lucide.min.js"></script>
+<style>
+/* ============ COLOURS — change these to re-theme the whole quiz ============ */
+:root{
+  --bg:#F5F2FF;            /* page background (soft lavender-cream) */
+  --card:#FFFFFF;
+  --primary:#5B5BD6;       /* indigo */
+  --primary-dark:#4338CA;
+  --teal:#14B8A6;
+  --accent:#F59E0B;        /* warm amber */
+  --ink:#1E1B4B;
+  --muted:#6B7280;
+  --good:#16A34A; --good-bg:#DCFCE7;
+  --bad:#DC2626;  --bad-bg:#FEE2E2;
+  /* each answer button has its own soft colour */
+  --a1:#EDE9FE; --a1b:#C4B5FD;   /* violet */
+  --a2:#CCFBF1; --a2b:#5EEAD4;   /* mint   */
+  --a3:#FFEDD5; --a3b:#FDBA74;   /* peach  */
+  --a4:#E0F2FE; --a4b:#7DD3FC;   /* sky    */
+}
+*{box-sizing:border-box;margin:0}
+body{font-family:'Nunito',sans-serif;color:var(--ink);background:radial-gradient(circle at 10% 0%,#E9E3FF 0,transparent 45%),radial-gradient(circle at 100% 100%,#D5F5EE 0,transparent 45%),var(--bg);min-height:100vh;display:flex;justify-content:center;padding:16px;font-size:18px}
+h1,h2,h3,.pop{font-family:'Poppins',sans-serif}
+i[data-lucide],svg.lucide{width:1.2em;height:1.2em;vertical-align:-.2em;stroke-width:2.2}
+.app{width:100%;max-width:680px;margin:auto}
+.card{background:var(--card);border-radius:28px;padding:28px;box-shadow:0 18px 50px rgba(91,91,214,.15);animation:fade .5s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hidden{display:none!important}
+.btn{font:700 1.05rem 'Poppins',sans-serif;border:0;border-radius:18px;padding:14px 26px;cursor:pointer;color:#fff;background:linear-gradient(135deg,var(--primary),var(--teal));box-shadow:0 8px 20px rgba(91,91,214,.3);display:inline-flex;gap:10px;align-items:center;justify-content:center;transition:.2s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(91,91,214,.4)}
+.btn.amber{background:linear-gradient(135deg,var(--accent),#FB7185)}
+
+/* start */
+.start{text-align:center;padding:40px 24px}
+.bigicon{width:120px;height:120px;border-radius:36px;margin:0 auto 20px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--primary),var(--teal));animation:float 3s ease-in-out infinite}
+.bigicon svg{width:62px;height:62px}
+@keyframes float{50%{transform:translateY(-10px) rotate(-3deg)}}
+.start h1{font-size:1.9rem;line-height:1.25;margin-bottom:6px}
+.tag{display:inline-block;background:#FEF3C7;color:#92400E;font-weight:800;border-radius:99px;padding:5px 14px;font-size:.85rem;margin-bottom:16px}
+.start p{color:var(--muted);margin:10px auto 22px;max-width:460px}
+.facts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:26px}
+.facts span{background:#F3F0FF;border-radius:14px;padding:8px 14px;font-weight:700;font-size:.9rem;color:var(--primary-dark)}
+
+/* top bar */
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-weight:800}
+.score{background:#FEF3C7;color:#92400E;border-radius:99px;padding:6px 14px;display:flex;gap:6px;align-items:center}
+.bar{height:12px;background:#EDE9FE;border-radius:99px;overflow:hidden;margin-bottom:18px}
+.bar div{height:100%;width:0;background:linear-gradient(90deg,var(--primary),var(--teal));border-radius:99px;transition:width .5s}
+
+/* question */
+.qrow{display:flex;gap:16px;align-items:center;margin-bottom:20px}
+.timer{position:relative;width:92px;height:92px;flex:none}
+.timer svg.ring{width:92px;height:92px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:9;stroke-linecap:round}
+.ring .track{stroke:#EDE9FE}
+.ring .prog{stroke:var(--good);transition:stroke-dashoffset 1s linear,stroke .4s}
+.tmid{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font:800 1.35rem 'Poppins'}
+.tmid small{display:block;font-size:.65rem;color:var(--muted);margin-bottom:-4px}
+.tmid .clk{width:16px;height:16px;margin:0 auto -2px;display:block;color:var(--muted)}
+.timer.low{animation:pulse .8s infinite}
+@keyframes pulse{50%{transform:scale(1.07)}}
+.qtext{font:700 1.2rem/1.4 'Poppins',sans-serif}
+.qtype{font:800 .75rem 'Nunito';letter-spacing:.08em;text-transform:uppercase;color:var(--primary);display:flex;gap:6px;align-items:center;margin-bottom:4px}
+.answers{display:grid;gap:12px}
+.ans{font:700 1.02rem 'Nunito';text-align:left;border:2.5px solid;border-radius:18px;padding:14px 16px;cursor:pointer;display:flex;gap:12px;align-items:center;color:var(--ink);transition:.2s}
+.ans .L{flex:none;width:34px;height:34px;border-radius:12px;background:#fff;display:grid;place-items:center;font:800 .95rem 'Poppins'}
+.ans:nth-child(1){background:var(--a1);border-color:var(--a1b)}
+.ans:nth-child(2){background:var(--a2);border-color:var(--a2b)}
+.ans:nth-child(3){background:var(--a3);border-color:var(--a3b)}
+.ans:nth-child(4){background:var(--a4);border-color:var(--a4b)}
+.ans:hover:not(:disabled){transform:translateY(-3px);box-shadow:0 8px 18px rgba(30,27,75,.12)}
+.ans:disabled{cursor:default}
+.ans.correct{background:var(--good-bg)!important;border-color:var(--good)!important}
+.ans.wrong{background:var(--bad-bg)!important;border-color:var(--bad)!important;animation:shake .4s}
+.ans:disabled:not(.correct):not(.wrong){opacity:.5}
+.ans .mark{margin-left:auto}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.tf .ans{justify-content:center;font-size:1.15rem;padding:20px}
+.tf{grid-template-columns:1fr 1fr}
+
+/* feedback */
+.fb{margin-top:18px;border-radius:20px;padding:16px 18px;animation:fade .4s both}
+.fb.ok{background:var(--good-bg);color:#14532D}.fb.no{background:var(--bad-bg);color:#7F1D1D}.fb.time{background:#FEF3C7;color:#78350F}
+.fb h3{display:flex;gap:10px;align-items:center;font-size:1.15rem;margin-bottom:6px}
+.fb h3 svg{width:1.6em;height:1.6em}
+.fb p{font-size:.98rem}.fb .nx{margin-top:14px;text-align:right}
+
+/* results */
+.results{text-align:center}
+.stars{display:flex;justify-content:center;gap:6px;margin:10px 0}
+.stars svg{width:46px;height:46px;color:#E5E7EB;fill:#E5E7EB}
+.stars svg.on{color:var(--accent);fill:var(--accent);animation:pop .5s both}
+@keyframes pop{from{transform:scale(0) rotate(-90deg)}to{transform:none}}
+.big{font:800 3rem 'Poppins';color:var(--primary)}
+.msg{color:var(--muted);margin:6px auto 20px;max-width:440px}
+.review{text-align:left;margin:22px 0}
+.review h3{margin-bottom:10px;display:flex;gap:8px;align-items:center}
+.ri{background:#FAF8FF;border-left:5px solid var(--bad);border-radius:14px;padding:12px 14px;margin-bottom:10px;font-size:.95rem}
+.ri b{display:block;margin-bottom:4px}.ri .y{color:var(--bad)}.ri .c{color:var(--good);font-weight:800}.ri em{color:var(--muted);display:block;margin-top:4px}
+canvas#conf{position:fixed;inset:0;pointer-events:none;z-index:9}
+@media(max-width:480px){body{padding:10px;font-size:16px}.card{padding:20px;border-radius:22px}.start h1{font-size:1.5rem}.qtext{font-size:1.05rem}.timer,.timer svg.ring{width:78px;height:78px}.tf{grid-template-columns:1fr}.big{font-size:2.4rem}.stars svg{width:38px;height:38px}}
+</style>
+</head>
+<body>
+<canvas id="conf"></canvas>
+<div class="app">
+
+  <!-- START -->
+  <div id="start" class="card start">
+    <div class="bigicon"><i data-lucide="heart-handshake"></i></div>
+    <span class="tag"><i data-lucide="graduation-cap"></i> JSS1 • Northern Nigeria</span>
+    <h1 id="title"></h1>
+    <p>Hello, teacher! Read each question, pick the best answer, and learn how to be kind, fair and respectful to every student. You have <b id="secs"></b> seconds for each question. Good luck!</p>
+    <div class="facts"><span><i data-lucide="list-checks"></i> <b id="nq"></b> questions</span><span><i data-lucide="clock"></i> <span id="secs2"></span>s each</span><span><i data-lucide="star"></i> Earn stars</span></div>
+    <button class="btn" onclick="startQuiz()"><i data-lucide="play"></i> Start Quiz</button>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="quiz" class="card hidden">
+    <div class="top"><span id="prog"></span><span class="score"><i data-lucide="trophy"></i> Score: <span id="score">0</span></span></div>
+    <div class="bar"><div id="barfill"></div></div>
+    <div class="qrow">
+      <div class="timer" id="timer">
+        <svg class="ring" viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="44"/><circle class="prog" id="ringp" cx="50" cy="50" r="44"/></svg>
+        <div class="tmid"><div><i data-lucide="clock" class="clk"></i><span id="tnum">30</span></div></div>
+      </div>
+      <div>
+        <div class="qtype" id="qtype"></div>
+        <div class="qtext" id="qtext"></div>
+      </div>
+    </div>
+    <div id="answers" class="answers"></div>
+    <div id="fb"></div>
+  </div>
+
+  <!-- RESULTS -->
+  <div id="end" class="card results hidden"></div>
+</div>
+
+<script>
+/* ============ SETTINGS — change the topic and timer here ============ */
+const TOPIC = "How to Treat Your Students as a Teacher";
+const SECONDS_PER_QUESTION = 30;
+
+/* ============ QUESTIONS — edit, add or remove here ============
+   mcq : { t:"mcq", q:"question", a:"CORRECT answer", o:["wrong 1","wrong 2","wrong 3"], e:"one-line explanation" }
+   tf  : { t:"tf",  q:"statement", a:true or false, e:"one-line explanation" }            */
+const QUESTIONS = [
+ {t:"mcq",q:"A shy new student joins your class in Gusau. What should you do first?",a:"Welcome them warmly and let them sit near a friendly classmate.",o:["Ask them to stand and sing for the class.","Ignore them until they speak.","Tell the class the new student is slow."],e:"A warm welcome helps a shy child feel safe and ready to learn."},
+ {t:"tf",q:"A good teacher gives boys and girls equal chances to answer questions.",a:true,e:"Every child has the right to learn, so be fair to boys and girls."},
+ {t:"mcq",q:"A student gives a wrong answer. What is the best reply?",a:"\"Good try! Let's think about it again together.\"",o:["\"That is a silly answer!\"","\"Sit down. You never learn.\"","Laugh with the class."],e:"Kind words keep students brave enough to try again."},
+ {t:"tf",q:"It is fair to give extra marks to your favourite students.",a:false,e:"Favouritism is unfair. Marks must be earned by the work done."},
+ {t:"mcq",q:"Two students start to fight. What do you do first?",a:"Stay calm, separate them safely, then talk to each one alone.",o:["Beat both of them hard.","Shout at the whole class.","Ignore it. It will stop by itself."],e:"A calm teacher keeps everyone safe and finds out the real cause."},
+ {t:"mcq",q:"What is a good way to learn your students' names?",a:"Use roll call and use their names every day.",o:["Call them \"you there\".","Learn only the names of clever students.","Use numbers instead of names."],e:"Using a child's name shows respect and makes them feel important."},
+ {t:"tf",q:"You should not talk about a student's private family problems in front of the class.",a:true,e:"Private matters must stay private. Speak to the student alone."},
+ {t:"mcq",q:"Musa comes late because he helps his father at the market every morning. What should you do?",a:"Ask kindly why he is late and look for a way to help.",o:["Send him home.","Beat him in front of the class.","Tell the class he is lazy."],e:"Listening first helps you understand the child's real situation."},
+ {t:"mcq",q:"Which of these is the best praise?",a:"\"You explained that very clearly. Well done!\"",o:["\"You are the only clever one here.\"","\"Not bad, for a slow student.\"","\"Girls cannot do this, but you did.\""],e:"Good praise is specific and does not put other students down."},
+ {t:"tf",q:"Beating and insulting students is the best way to make them learn.",a:false,e:"Fear stops learning. Clear rules and kindness work much better."},
+ {t:"mcq",q:"Amina cannot see the board well. What should you do?",a:"Move her to the front and tell her parents to check her eyes.",o:["Leave her at the back.","Tell her to stop pretending.","Send her out of class."],e:"Small changes can help a child learn. Always check why a child struggles."},
+ {t:"mcq",q:"Good classroom rules should be...",a:"Few, clear and made together with the students.",o:["Secret, so students guess them.","Changed every day.","Made only for the girls."],e:"Students follow rules better when they understand them and helped make them."},
+ {t:"tf",q:"Students copy how their teacher behaves, so a teacher must be a good role model.",a:true,e:"Children learn from what we do, not only from what we say."},
+ {t:"mcq",q:"A girl cries after getting a low score. What do you say, privately?",a:"\"I can see you worked hard. Let's find how to do better.\"",o:["\"Stop crying. It is only your fault.\"","Laugh at her in front of friends.","Read everyone's marks aloud."],e:"Private, kind support helps a child get up and try again."},
+ {t:"mcq",q:"A parent comes to ask about their child's result. What is best?",a:"Greet politely, share the facts calmly and suggest ways to help.",o:["Tell the parent to go away.","Compare the child to another child by name.","Shout at the parent."],e:"Working together with parents helps the child most."},
+ {t:"tf",q:"It is okay to read out a weak student's test score to shame them so they will work harder.",a:false,e:"Shaming hurts confidence. Share marks privately and give help."},
+ {t:"mcq",q:"Your class has Hausa, Fulani, Muslim and Christian students. How should you treat them?",a:"With equal respect, and welcome everyone.",o:["Give some of them the back seats.","Laugh at the language of one group.","Talk only to students from your own tribe."],e:"A good teacher respects every tribe and religion."},
+ {t:"mcq",q:"A student often disturbs the class. What is the best first step?",a:"Talk to them privately to find out why, then agree on a fix.",o:["Send them out of school for good.","Beat them in front of everyone.","Tell the class to ignore them forever."],e:"Behind bad behaviour there is often a problem we can help to solve."},
+ {t:"tf",q:"Slow learners need more patience and different ways of explaining.",a:true,e:"Children learn at different speeds. Try pictures, examples and extra practice."},
+ {t:"mcq",q:"You see a bigger boy bullying a small child. What should you do?",a:"Stop it, protect the child, and tell the headteacher.",o:["Say it is normal and walk away.","Tell the small child to fight back.","Keep it a secret to protect the bully."],e:"Keeping children safe is a teacher's first duty."}
+];
+const CIRC = 2*Math.PI*44;
+const $ = id => document.getElementById(id);
+const cheer = ["Great job!","Excellent!","Well done, teacher!","You got it!","Super!","Brilliant!"];
+const gentle = ["Nice try! Let's learn from this.","Not quite — you are learning!","Good effort, keep going!","Almost! Here is the answer."];
+const pick = a => a[Math.floor(Math.random()*a.length)];
+const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]} return a };
+const icons = () => { try{ lucide.createIcons(); }catch(e){} };
+
+let idx=0, score=0, left=0, tick=null, wrongs=[], locked=false, order=[];
+
+$("title").textContent = TOPIC; $("secs").textContent=$("secs2").textContent=SECONDS_PER_QUESTION; $("nq").textContent=QUESTIONS.length;
+document.title = TOPIC + " — Quiz";
+
+function show(id){ ["start","quiz","end"].forEach(x=>$(x).classList.toggle("hidden",x!==id)); icons(); window.scrollTo(0,0); }
+function startQuiz(){ idx=0; score=0; wrongs=[]; order=QUESTIONS.map(q=>q); $("score").textContent=0; show("quiz"); loadQ(); }
+
+function loadQ(){
+  locked=false; const q=order[idx];
+  $("prog").textContent=`Question ${idx+1} of ${order.length}`;
+  $("barfill").style.width=(idx/order.length*100)+"%";
+  $("qtext").textContent=q.q;
+  $("qtype").innerHTML = q.t==="tf" ? '<i data-lucide="scale"></i> True or False' : '<i data-lucide="circle-help"></i> Choose the best answer';
+  $("fb").innerHTML="";
+  const box=$("answers"); box.innerHTML=""; box.className="answers"+(q.t==="tf"?" tf":"");
+  let opts;
+  if(q.t==="tf") opts=[{txt:"True",ok:q.a===true,ic:"check"},{txt:"False",ok:q.a===false,ic:"x"}];
+  else opts=shuffle([{txt:q.a,ok:true},...q.o.map(t=>({txt:t,ok:false}))]);
+  opts.forEach((o,i)=>{
+    const b=document.createElement("button"); b.className="ans"; o.el=b;
+    b.innerHTML = q.t==="tf" ? `<i data-lucide="${o.ic}"></i> ${o.txt}` : `<span class="L">${"ABCD"[i]}</span><span>${o.txt}</span>`;
+    b.onclick=()=>answer(o,opts); box.appendChild(b);
+  });
+  q._opts=opts; icons(); startTimer();
+}
+
+function setRing(){
+  const f=left/SECONDS_PER_QUESTION, p=$("ringp");
+  p.style.strokeDasharray=CIRC; p.style.strokeDashoffset=CIRC*(1-f);
+  p.style.stroke = f>.5 ? "#22C55E" : f>.25 ? "#F59E0B" : "#EF4444";
+  $("tnum").textContent=left; $("timer").classList.toggle("low",f<=.25&&left>0);
+}
+function startTimer(){
+  clearInterval(tick); left=SECONDS_PER_QUESTION;
+  const p=$("ringp"); p.style.transition="none"; setRing(); void p.getBoundingClientRect(); p.style.transition="";
+  tick=setInterval(()=>{ left--; setRing(); if(left<=0){ clearInterval(tick); timeUp(); } },1000);
+}
+
+function reveal(opts,chosen){
+  opts.forEach(o=>{ o.el.disabled=true;
+    if(o.ok){ o.el.classList.add("correct"); o.el.insertAdjacentHTML("beforeend",'<i data-lucide="circle-check" class="mark"></i>'); }
+    else if(o===chosen){ o.el.classList.add("wrong"); o.el.insertAdjacentHTML("beforeend",'<i data-lucide="circle-x" class="mark"></i>'); }
+  });
+}
+function feedback(kind,icon,title,text){
+  const last=idx===order.length-1;
+  $("fb").innerHTML=`<div class="fb ${kind}"><h3><i data-lucide="${icon}"></i> ${title}</h3><p>${text}</p><div class="nx"><button class="btn ${last?'amber':''}" onclick="next()">${last?'See my results':'Next question'} <i data-lucide="${last?'award':'arrow-right'}"></i></button></div></div>`;
+  icons(); $("fb").scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function answerText(q){ return q.t==="tf" ? (q.a?"True":"False") : q.a.replace(/\.$/,""); }
+
+function answer(o,opts){
+  if(locked) return; locked=true; clearInterval(tick);
+  const q=order[idx]; reveal(opts,o);
+  if(o.ok){ score++; $("score").textContent=score; feedback("ok","circle-check",pick(cheer)+" 🎉",q.e); }
+  else { wrongs.push({q,mine:o.txt}); feedback("no","circle-x",pick(gentle),`The correct answer is <b>${answerText(q)}</b>. ${q.e}`); }
+}
+function timeUp(){
+  if(locked) return; locked=true; const q=order[idx];
+  reveal(q._opts,null); wrongs.push({q,mine:"No answer (time up)"});
+  feedback("time","alarm-clock","Time is up!",`The correct answer is <b>${answerText(q)}</b>. ${q.e}`);
+  setTimeout(()=>{ if(!$("quiz").classList.contains("hidden") && locked && idx===order.indexOf(q)) next(); },5000);
+}
+function next(){ idx++; idx<order.length ? loadQ() : finish(); }
+
+function finish(){
+  clearInterval(tick); const n=order.length, pct=score/n, stars=Math.round(pct*5);
+  const msg = pct>=.9?"Wonderful! You are a champion teacher who cares about every child.":pct>=.7?"Very good! You treat your students with kindness and fairness.":pct>=.5?"Good work! Read the review below and you will be even better.":"Keep learning! Every great teacher started somewhere. Try again!";
+  const rev = wrongs.length ? `<div class="review"><h3><i data-lucide="book-open-check"></i> Let's review (${wrongs.length})</h3>${wrongs.map(w=>`<div class="ri"><b>${w.q.q}</b><span class="y">Your answer: ${w.mine}</span><br><span class="c">Correct: ${answerText(w.q)}</span><em>${w.q.e}</em></div>`).join("")}</div>` : `<p class="msg"><b>Perfect score! Nothing to review.</b></p>`;
+  $("end").innerHTML=`<div class="bigicon" style="width:96px;height:96px;border-radius:30px"><i data-lucide="${pct>=.5?'party-popper':'sprout'}"></i></div>
+   <h2>Quiz Complete!</h2><div class="big">${score} / ${n}</div>
+   <div class="stars">${[1,2,3,4,5].map(i=>`<i data-lucide="star" class="${i<=stars?'on':''}" style="animation-delay:${i*.15}s"></i>`).join("")}</div>
+   <p class="msg">${msg}</p>${rev}
+   <button class="btn" onclick="startQuiz()"><i data-lucide="rotate-ccw"></i> Try Again</button>`;
+  show("end"); if(pct>=.6) confetti();
+}
+
+/* ---- confetti ---- */
+function confetti(){
+  const c=$("conf"),x=c.getContext("2d"); c.width=innerWidth; c.height=innerHeight;
+  const cols=["#5B5BD6","#14B8A6","#F59E0B","#FB7185","#38BDF8","#A78BFA"];
+  const P=Array.from({length:140},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.5,r:4+Math.random()*6,c:cols[Math.random()*cols.length|0],vy:2+Math.random()*4,vx:-2+Math.random()*4,a:Math.random()*6,s:Math.random()*.2}));
+  let t=0;(function f(){ x.clearRect(0,0,c.width,c.height);
+    P.forEach(p=>{p.y+=p.vy;p.x+=p.vx+Math.sin(p.a);p.a+=p.s;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r,-p.r/2,p.r*2,p.r);x.restore()});
+    if(++t<260) requestAnimationFrame(f); else x.clearRect(0,0,c.width,c.height); })();
+}
+icons();
+</script>
+</body>
+</html>
